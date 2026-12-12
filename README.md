@@ -213,6 +213,16 @@ The HLD includes a planning exercise for 20 million daily active users and 3× p
 
 The k6 scenarios in `performance/k6/` are prepared load-test scripts. Do not interpret their presence as evidence that a load test or 20M-DAU test has been executed.
 
+## Application screenshots
+
+The following screenshots were captured from the running application:
+
+- [Login](screenshots/Login.png)
+- [Event listing and search](screenshots/Event%20listing%20and%20search.png)
+- [Event booking](screenshots/Event%20booking.png)
+- [My Bookings](screenshots/My%20Bookings.png)
+- [Admin event management](screenshots/Admin%20event%20management.png)
+
 ## My AI Usage
 
 ChatGPT was used as an AI assistant during the assessment workflow to help interpret requirements, discuss architecture and implementation choices, draft and revise code, develop tests, troubleshoot build/test issues and improve documentation.
