@@ -36,6 +36,8 @@ A deterministic mock payment-provider adapter exists for isolated unit tests. It
 
 The HLD also discusses possible scale-out components such as Redis, Kafka, read replicas, a waiting room and multi-region deployment. These are design proposals, not deployed or implemented services.
 
+## Setup instructions
+
 ## Prerequisites
 
 - Git
