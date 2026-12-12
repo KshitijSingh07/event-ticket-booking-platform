@@ -239,7 +239,7 @@ The HLD describes some of these as possible future architecture components; the 
 ## Submission evidence checklist
 
 - [ ] Add the complete original AI conversation exports to `prompts/`.
-- [ ] Add genuine screenshots of the running UI to `screenshots/` (login/register, event listing/search, booking, booking history and admin event management).
+- [x] Add genuine screenshots of the running UI to `screenshots/` (login, event listing/search, booking, booking history and admin event management).
 - [ ] Review the assessment acceptance matrix against the final implementation.
 - [ ] Verify repository secrets and local environment files are not committed.
 - [ ] Run the full test workflow from a clean checkout and retain the resulting report.
