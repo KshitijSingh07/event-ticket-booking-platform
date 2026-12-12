@@ -1,0 +1,88 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ticket_booking
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ticket_booking"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: backend
+      - run: npx prisma generate
+        working-directory: backend
+      - run: npx prisma migrate deploy
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ticket_booking?schema=public
+      - run: npm run typecheck
+        working-directory: backend
+      - run: npm run build
+        working-directory: backend
+      - run: npm test -- --coverage
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ticket_booking?schema=public
+          JWT_ACCESS_SECRET: test-secret-that-is-at-least-thirty-two-characters-long
+          RUN_DB_INTEGRATION: 'true'
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Configure local environment
+        run: cp .env.example .env
+      - name: Start application stack
+        run: docker compose up --build -d
+      - name: Seed admin and sample events
+        run: docker compose exec -T backend npm run seed
+      - name: Install frontend test dependencies
+        run: npm install
+        working-directory: frontend
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Run browser end-to-end tests
+        run: npm run test:e2e
+        working-directory: frontend
+        env:
+          ADMIN_EMAIL: admin@example.com
+          ADMIN_PASSWORD: ChangeMe123!
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          if-no-files-found: ignore
+      - name: Stop application stack
+        if: always()
+        run: docker compose down
