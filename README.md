@@ -192,7 +192,7 @@ The project owner ran the following checks locally on 12 December 2026 and share
 - Frontend production build: passed.
 - Playwright: 2 E2E tests passed (user registration/discovery/booking/cancellation and admin event management).
 
-These are the reported local results, not a claim that the tests have been independently rerun by GitHub Actions or in every clean environment. The Tailwind build emitted a warning that no utility classes were detected; the build nevertheless completed successfully. The automated assignment audit is a presence/keyword check and does not prove business correctness, security or production scalability.
+In addition, the GitHub Actions run for the latest TDD commits completed successfully: backend typecheck/build/coverage tests, frontend production build, and Playwright E2E job all passed. See [the successful workflow run](https://github.com/KshitijSingh07/event-ticket-booking-platform/actions/runs/49071886765). Local results above remain owner-reported; CI success applies to the committed revision tested by that workflow. The Tailwind build emitted a warning that no utility classes were detected; the build nevertheless completed successfully. The automated assignment audit is a presence/keyword check and does not prove business correctness, security or production scalability.
 
 ## HLD and further documentation
 
@@ -229,7 +229,7 @@ ChatGPT was used as an AI assistant during the assessment workflow to help inter
 
 The project owner is responsible for understanding the submitted code, reviewing AI-generated suggestions, executing tests and being able to explain design decisions and trade-offs. AI output is not treated as proof that a feature works; execution results are reported separately above.
 
-The assessment asks for complete, original AI conversation exports in the root `prompts/` directory. Those exports have **not yet been added** to this repository. Add the actual, unedited exports from the tools used, redact secrets and personal data, and do not replace them with summaries or this README. Verify all commit co-author trailers and attribution details against the assessment's instructions.
+The `prompts/` directory currently contains two PDF records (`Assignment Ka Approach.pdf` and `Project Test Setup.pdf`), a shared-chat-links file, and a short README. These are supporting materials; shared links and planning PDFs should **not be treated as complete, original AI conversation exports**. The assessment specifically asks for complete, original exports from every AI session used. Before submission, add those original exports in their required form, redact secrets and personal data, and do not replace them with summaries. Verify all commit co-author trailers and attribution details against the assessment's instructions.
 
 ## Known limitations and scope boundaries
 
