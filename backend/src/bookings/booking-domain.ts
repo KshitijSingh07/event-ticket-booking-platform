@@ -4,6 +4,9 @@ export function validateTicketCount(tickets: number): void {
 }
 export function canReserve(inventory: Inventory, tickets: number): boolean {
   validateTicketCount(tickets);
+  if (!Number.isSafeInteger(inventory.availableSeats) || inventory.availableSeats < 0) {
+    throw new Error('Invalid inventory');
+  }
   return inventory.availableSeats >= tickets;
 }
 export function calculateTotal(unitPricePaise: number, tickets: number): number {
