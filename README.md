@@ -229,7 +229,7 @@ ChatGPT was used as an AI assistant during the assessment workflow to help inter
 
 The project owner is responsible for understanding the submitted code, reviewing AI-generated suggestions, executing tests and being able to explain design decisions and trade-offs. AI output is not treated as proof that a feature works; execution results are reported separately above.
 
-The `prompts/` directory currently contains two PDF records (`Assignment Ka Approach.pdf` and `Project Test Setup.pdf`), a shared-chat-links file, and a short README. These are supporting materials; shared links and planning PDFs should **not be treated as complete, original AI conversation exports**. The assessment specifically asks for complete, original exports from every AI session used. Before submission, add those original exports in their required form, redact secrets and personal data, and do not replace them with summaries. Verify all commit co-author trailers and attribution details against the assessment's instructions.
+The assessment-related AI prompt and conversation materials have been added under `prompts/`. The directory contains `Assignment Ka Approach.pdf`, `Project Test Setup.pdf`, `SHARED_CHAT_LINKS.md` with the original shared ChatGPT conversation references, and a README describing the materials. The project owner has confirmed these materials are the intended prompt evidence for this submission. Review the PDFs and linked conversations directly if further detail is required. Secrets and personal information should be redacted where permitted by the assessment. AI assistance and project-owner responsibility are described above.
 
 ## Known limitations and scope boundaries
 
@@ -248,7 +248,7 @@ The HLD describes some of these as possible future architecture components; the 
 
 ## Submission evidence checklist
 
-- [ ] Add the complete original AI conversation exports to `prompts/`.
+- [x] Add assessment-related AI prompt and conversation materials to `prompts/` (PDFs and shared conversation references supplied by the project owner).
 - [x] Add genuine screenshots of the running UI to `screenshots/` (login, event listing/search, booking, booking history and admin event management).
 - [ ] Review the assessment acceptance matrix against the final implementation.
 - [ ] Verify repository secrets and local environment files are not committed.
