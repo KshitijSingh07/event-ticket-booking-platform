@@ -2,11 +2,15 @@ export type Inventory = { availableSeats: number };
 export function validateTicketCount(tickets: number): void {
   if (!Number.isInteger(tickets) || tickets < 1 || tickets > 10) throw new Error('Ticket count must be an integer between 1 and 10');
 }
-export function canReserve(inventory: Inventory, tickets: number): boolean {
-  validateTicketCount(tickets);
+function validateInventory(inventory: Inventory): void {
   if (!Number.isSafeInteger(inventory.availableSeats) || inventory.availableSeats < 0) {
     throw new Error('Invalid inventory');
   }
+}
+
+export function canReserve(inventory: Inventory, tickets: number): boolean {
+  validateTicketCount(tickets);
+  validateInventory(inventory);
   return inventory.availableSeats >= tickets;
 }
 export function calculateTotal(unitPricePaise: number, tickets: number): number {
